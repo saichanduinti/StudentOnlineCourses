@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Enrollments</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-3">
+    <h1>All Enrollments</h1>
+    <table class="table table-bordered">
+        <thead class="table-dark">
+        <tr>
+            <th>Student Name</th>
+            <th>Course Name</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="e : ${enrollments}">
+            <td th:text="${e.studentName}"></td>
+            <td th:text="${e.courseName}"></td>
+            <td th:text="${e.status}"></td>
+            <td>
+                <a th:if="${e.status=='PENDING'}" th:href="@{'/admin/enrollments/approve/' + ${e.id}}" class="btn btn-success btn-sm">Approve</a>
+                <a th:if="${e.status=='PENDING'}" th:href="@{'/admin/enrollments/reject/' + ${e.id}}" class="btn btn-danger btn-sm">Reject</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

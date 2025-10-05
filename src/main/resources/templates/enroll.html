@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Enroll Courses</title>
+    <link rel="stylesheet"
+          href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+          integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
+          crossorigin="anonymous">
+    <style>
+        body { font-family: Arial, sans-serif; background: #f9f9f9; margin: 20px; }
+        h1 { color: #2c3e50; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-md bg-dark navbar-dark">
+    <!-- Brand -->
+    <a class="navbar-brand" href="#">Student Course System</a>
+
+    <!-- Toggler/collapsible Button -->
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar links -->
+    <div class="collapse navbar-collapse" id="collapsibleNavbar">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/courses}">Browse Courses</a>
+            </li>
+            <li class="nav-item">
+                <!-- Active page -->
+                <a class="nav-link active font-weight-bold" th:href="@{/enroll}">Enroll Courses</a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+    <h1>Enroll in a Course</h1>
+    <form>
+        <div class="form-group">
+            <label for="studentName">Student Name</label>
+            <input type="text" id="studentName" class="form-control" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+            <label for="course">Select Course</label>
+            <select id="course" class="form-control">
+                <option>Java Full Stack</option>
+                <option>Spring Boot & Microservices</option>
+                <option>Angular Frontend</option>
+                <option>React Frontend</option>
+                <option>Database Management</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Enroll</button>
+    </form>
+</div>
+</body>
+</html>
